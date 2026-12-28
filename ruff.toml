@@ -1,0 +1,12 @@
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[lint.flake8-bugbear]
+# FastAPI reads these from parameter defaults.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Form"]
+
+[lint.per-file-ignores]
+"app/extract.py" = ["E501"]  # long lines in the prompt, and one sample receipt line per row

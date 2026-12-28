@@ -1,0 +1,24 @@
+doc_orientation.onnx
+
+A text image orientation classifier (0, 90, 180 or 270 degrees), in ONNX format.
+
+Source: rapid_orientation/models/rapid_orientation.onnx in the rapid-orientation
+0.0.4 wheel by RapidAI
+    https://pypi.org/project/rapid-orientation/0.0.4/
+    https://github.com/RapidAI/RapidOrientation
+SHA-256: 9c84a1041b98fc74132d11edada7f5afc8c911fae355cde7d04c628d34af1d8a
+
+The file is renamed here. Its contents are byte-for-byte the same as in that
+wheel.
+
+Original model: the PULC text image orientation model (PPLCNet_x1_0) from
+PaddleClas by PaddlePaddle. RapidAI names it as the source, and sampled weight
+data matches PaddlePaddle's published text_image_orientation_infer.tar.
+    https://github.com/PaddlePaddle/PaddleClas
+
+Copyright (c) PaddlePaddle Authors
+Copyright RapidAI
+
+Both projects are licensed under the Apache License, Version 2.0. The full text
+is in LICENSE-APACHE-2.0 next to this file, and at
+https://www.apache.org/licenses/LICENSE-2.0

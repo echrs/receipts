@@ -1,0 +1,32 @@
+[Unit]
+Description=Receipts app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=receipts
+Group=receipts
+WorkingDirectory=/opt/receipts
+Environment=RECEIPTS_DATA_DIR=/var/lib/receipts
+Environment=RECEIPTS_PORT=8000
+EnvironmentFile=-/etc/default/receipts
+ExecStart=/opt/receipts/.venv/bin/uvicorn app.main:create_app --factory --host 0.0.0.0 --port ${RECEIPTS_PORT}
+Restart=on-failure
+RestartSec=5
+UMask=0027
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/receipts
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

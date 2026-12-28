@@ -1,0 +1,23 @@
+[Unit]
+Description=Receipts nightly backup, then photo cleanup
+
+[Service]
+Type=oneshot
+User=receipts
+Group=receipts
+Environment=RECEIPTS_DATA_DIR=/var/lib/receipts
+Environment=BACKUP_DIR=/var/backups/receipts
+Environment=BACKUP_KEEP_DAYS=14
+EnvironmentFile=-/etc/default/receipts
+WorkingDirectory=/opt/receipts
+ExecStart=/opt/receipts/.venv/bin/python /opt/receipts/deploy/backup.py
+ExecStart=/opt/receipts/.venv/bin/python -m app.photos
+Nice=10
+IOSchedulingClass=idle
+
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictSUIDSGID=true

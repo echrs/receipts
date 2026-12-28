@@ -1,0 +1,6 @@
+# Settings for the Receipts app and its nightly backup. Re-run install.sh after changing BACKUP_DIR
+# so the folder is created with the right owner.
+RECEIPTS_PORT=8000
+BACKUP_DIR=/var/backups/receipts
+BACKUP_KEEP_DAYS=14
+# Photo retention is set in /var/lib/receipts/.env (PHOTO_RETENTION_DAYS). Setting it here overrides that.

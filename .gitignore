@@ -1,0 +1,10 @@
+.env
+*.db
+photos/
+.venv/
+__pycache__/
+.pytest_cache/
+.docs/
+*.db-journal
+*.db-wal
+*.db-shm
